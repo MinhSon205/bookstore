@@ -1,0 +1,21 @@
+# Push len main -> kiem tra cu phap PHP -> goi Render deploy hook
+name: CI/CD PHP Bookstore -> Render
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  check-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Kiem tra cu phap PHP
+        run: php -l index.php
+
+      - name: Deploy sang Render
+        env:
+          deploy_url: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: curl -fsS -X POST "$deploy_url"

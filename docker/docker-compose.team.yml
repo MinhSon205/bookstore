@@ -1,0 +1,25 @@
+services:
+  nginx:
+    image: mson205/bookstore-nginx:1.0
+    ports:
+      - "8090:80"
+    depends_on: [php]
+  php:
+    image: mson205/bookstore-php56:1.0
+    environment:
+      DB_HOST: mysql
+      DB_USER: bookuser
+      DB_PASS: book123
+      DB_NAME: bookstore
+    depends_on: [mysql]
+  mysql:
+    image: mson205/bookstore-mysql8:1.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: bookstore
+      MYSQL_USER: bookuser
+      MYSQL_PASSWORD: book123
+    volumes:
+      - team-mysql-data:/var/lib/mysql
+volumes:
+  team-mysql-data:

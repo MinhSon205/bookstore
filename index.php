@@ -34,7 +34,7 @@ if (getenv('DB_HOST')) {
 <head><meta charset="UTF-8"><title>Bookstore</title></head>
 <body style="font-family:sans-serif;max-width:750px;margin:30px auto">
   <h1>Bookstore</h1>
-  <p>Phien ban: <b>v1.0</b> | PHP <?php echo phpversion(); ?> | Nguon: <?php echo $nguon; ?></p>
+  <p>Phien ban: <b>v2.0</b> | PHP <?php echo phpversion(); ?> | Nguon: <?php echo $nguon; ?></p>
   <?php if ($loi): ?><p style="color:red">Loi ket noi MySQL: <?php echo htmlspecialchars($loi); ?> (doi 30 giay roi F5)</p><?php endif; ?>
   <?php if (getenv('DB_HOST') && !$loi): ?>
   <form method="post" action="">
